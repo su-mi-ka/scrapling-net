@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "scrapling-net": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "--directory",
+        "/path/to/scrapling-net",
+        "scrapling-net-mcp"
+      ]
+    }
+  }
+}
