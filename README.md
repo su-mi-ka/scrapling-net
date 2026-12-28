@@ -18,6 +18,14 @@ With `uv` installed, one line is enough. No clone needed. Plain pages work right
 claude mcp add scrapling-net -- uvx --from git+https://github.com/su-mi-ka/scrapling-net scrapling-net-mcp
 ```
 
+最初の一回だけは部品を取り寄せるので、回線によっては30秒を超え、Claude Code に「繋がらない」と出ることがあります。先にこの一行を打っておくと、すぐ起きます。
+
+The very first start downloads the dependencies. On a slow line that can pass Claude Code's 30-second startup limit and show up as a failed connection. Run this once beforehand and it starts right away.
+
+```
+uvx --from git+https://github.com/su-mi-ka/scrapling-net python -V
+```
+
 `https://example.com` を取ると、こう返ります。一行目が札です。
 
 Fetching `https://example.com` returns this. The first line is the verdict: `成功` (got the page), `失敗` (did not), `未確認` (cannot tell).
@@ -53,6 +61,7 @@ MCP クライアントの設定例は `mcp.example.json` にあります。
 
 - `uv` と Python 3.11 以上
 - `act` を使うなら `npm` と Chrome（setup が `agent-browser` を入れます）
+- Linux で `sudo` が無くても `setup.sh` は最後まで進みます。OS の部品だけ入らないので、その時は管理者に頼む一行を出します
 - `setup` はブラウザも落とします。大きさは Scrapling の版と機体で変わります
 - `mode=byparr` は Byparr を別に立てた時だけ使えます
 
