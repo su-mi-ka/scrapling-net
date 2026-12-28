@@ -8,11 +8,35 @@ An MCP server for agents that fetches pages (escalating from plain HTTP to steal
 - 返りの頭に `状態: 成功 / 失敗 / 未確認` の札を付けます。ログイン画面へ飛ばされた取得や、検索の0件を成功と言いません。
 - 「送った」と「効いた」を分けます。操作（`act`）の判定は 変わった／変わらない／分からない の三つです。
 
-## 起動
+## 使い始める / Quick start
+
+`uv` があれば、クローンせずに一行で足せます（Claude Code の例）。普通のページはこれだけで取れます。
+
+With `uv` installed, one line is enough. No clone needed. Plain pages work right away (Claude Code shown here).
 
 ```
-./setup.ps1   # Windows
-./setup.sh    # Linux / macOS
+claude mcp add scrapling-net -- uvx --from git+https://github.com/su-mi-ka/scrapling-net scrapling-net-mcp
+```
+
+`https://example.com` を取ると、こう返ります。一行目が札です。
+
+Fetching `https://example.com` returns this. The first line is the verdict: `成功` (got the page), `失敗` (did not), `未確認` (cannot tell).
+
+```
+状態: 成功（ページを取れた。壁・ログイン画面・空の本文の印は機械の判定で出なかった）
+status=200 mode=http url=https://example.com
+Example Domain
+```
+
+ブロックされるページのためにブラウザも使う時は、クローンして setup を走らせます。
+
+To let it escalate to real browsers, clone the repository and run setup, which downloads them.
+
+```
+git clone https://github.com/su-mi-ka/scrapling-net
+cd scrapling-net
+powershell -ExecutionPolicy Bypass -File setup.ps1   # Windows
+./setup.sh                                           # Linux / macOS
 uv run --frozen scrapling-net-mcp
 ```
 
