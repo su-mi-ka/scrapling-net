@@ -33,4 +33,5 @@ RUN uv sync --frozen --no-cache \
 
 USER agent
 WORKDIR /home/agent
+RUN mkdir -p .scrapling_net
 ENTRYPOINT ["/opt/scrapling-net/.venv/bin/scrapling-net-mcp"]

@@ -36,6 +36,23 @@ status=200 mode=http url=https://example.com
 Example Domain
 ```
 
+### Docker
+
+ブラウザまで全部入った箱もあります。`act`（ページの操作）と、`byparr` 以外の取り方がそのまま動きます。大きさは約 0.8GB です。
+
+There is also a container with the browsers already inside. `act` and every mode except `byparr` work out of the box. It is about 0.8 GB to download.
+
+```
+docker pull ghcr.io/su-mi-ka/scrapling-net:0.1.0
+claude mcp add scrapling-net -- docker run -i --rm --shm-size=1g ghcr.io/su-mi-ka/scrapling-net:0.1.0
+```
+
+`--rm` で毎回まっさらになるので、登る順番の学習は残りません。残したい時は `-v scrapling-net:/home/agent/.scrapling_net` を足します。
+
+With `--rm` each run starts fresh, so what it learned about each host is not kept. Add `-v scrapling-net:/home/agent/.scrapling_net` to keep it.
+
+### クローンして使う / From a clone
+
 ブロックされるページのためにブラウザも使う時は、クローンして setup を走らせます。
 
 To let it escalate to real browsers, clone the repository and run setup, which downloads them.

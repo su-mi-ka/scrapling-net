@@ -14,7 +14,7 @@ CALLS = [
     {"url": URL, "mode": "browser"},
     {"url": URL, "mode": "stealth"},
     {"url": URL, "mode": "nodriver"},
-    {"url": URL, "mode": "http", "act": [{"do": "wait", "target": "h1"}]},
+    {"url": URL, "mode": "http", "act": [{"do": "wait", "target": "p"}]},
 ]
 
 
