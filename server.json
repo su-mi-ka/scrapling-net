@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.su-mi-ka/scrapling-net",
+  "title": "scrapling-net",
+  "description": "Fetch a page as text. Starts a browser only when needed, and says when it cannot tell.",
+  "repository": {
+    "url": "https://github.com/su-mi-ka/scrapling-net",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/su-mi-ka/scrapling-net:0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
