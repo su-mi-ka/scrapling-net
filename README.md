@@ -1,5 +1,7 @@
 # scrapling-net
 
+[![scrapling-net MCP server](https://glama.ai/mcp/servers/su-mi-ka/scrapling-net/badges/score.svg)](https://glama.ai/mcp/servers/su-mi-ka/scrapling-net)
+
 エージェント向けの、ページ取得とブラウザ操作の MCP サーバーです。
 
 An MCP server for agents that fetches pages (escalating from plain HTTP to stealth browsers only when a page blocks) and can run simple browser actions before fetching.
@@ -81,6 +83,12 @@ MCP クライアントの設定例は `mcp.example.json` にあります。
 - Linux で `sudo` が無くても `setup.sh` は最後まで進みます。OS の部品だけ入らないので、その時は管理者に頼む一行を出します
 - `setup` はブラウザも落とします。大きさは Scrapling の版と機体で変わります
 - `mode=byparr` は Byparr を別に立てた時だけ使えます
+
+## Glama
+
+Glama の目録にも載っています。入れる前に、道具の一覧と点数を見られます。
+
+This server is also [listed on Glama](https://glama.ai/mcp/servers/su-mi-ka/scrapling-net), where you can browse its tool and check the quality score before installing it.
 
 ## License
 
